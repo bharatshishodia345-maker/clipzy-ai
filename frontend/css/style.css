@@ -1,0 +1,71 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+.navbar{
+    background:#0d6efd;
+}
+
+.navbar-brand{
+    color:white !important;
+    font-weight:bold;
+    font-size:25px;
+}
+
+.card{
+    border:none;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+.stat-card{
+    text-align:center;
+    padding:20px;
+}
+
+.stat-card h2{
+    font-size:35px;
+    font-weight:bold;
+}
+
+.table img{
+    border-radius:8px;
+}
+
+.badge-processing{
+    background:orange;
+}
+
+.badge-completed{
+    background:green;
+}
+
+.badge-failed{
+    background:red;
+}
+
+.modal-content{
+    border-radius:15px;
+}
+
+.clip-card{
+    border:1px solid #ddd;
+    padding:15px;
+    margin-bottom:10px;
+    border-radius:10px;
+}
+
+textarea{
+    resize:none;
+}
+
+.btn{
+    border-radius:8px;
+}

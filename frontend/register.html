@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - AI Video Automation</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { font-family: 'Outfit', sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 0; }
+        .shape { position: absolute; filter: blur(60px); z-index: -1; animation: float 12s infinite ease-in-out; }
+        .shape-1 { width: 400px; height: 400px; background: rgba(59, 130, 246, 0.4); top: -15%; left: -10%; border-radius: 50%; }
+        .shape-2 { width: 500px; height: 500px; background: rgba(139, 92, 246, 0.3); bottom: -20%; right: -15%; border-radius: 50%; animation-duration: 15s; animation-direction: reverse; }
+        @keyframes float { 0% { transform: translateY(0) scale(1); } 50% { transform: translateY(40px) scale(1.1); } 100% { transform: translateY(0) scale(1); } }
+        .login-card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); padding: 45px 40px; width: 100%; max-width: 440px; transform: translateY(40px); opacity: 0; animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; position: relative; z-index: 10; }
+        @keyframes slideUp { to { transform: translateY(0); opacity: 1; } }
+        .login-header { color: #fff; font-weight: 700; margin-bottom: 35px; text-align: center; }
+        .login-header i { color: #10b981; text-shadow: 0 0 20px rgba(16, 185, 129, 0.5); }
+        .input-group { border-radius: 12px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1); }
+        .input-group-text { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); border-right: none; color: #94a3b8; padding: 0 20px; transition: all 0.3s ease; }
+        .form-control { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); border-left: none; color: #fff; padding: 14px 15px 14px 0; font-size: 1rem; }
+        .form-control:focus { background: rgba(255, 255, 255, 0.12); color: #fff; box-shadow: none; border-color: rgba(255, 255, 255, 0.1); }
+        .form-control:focus + .input-group-text, .input-group:focus-within .input-group-text { color: #10b981; background: rgba(255, 255, 255, 0.12); }
+        .form-control::placeholder { color: #94a3b8; }
+        .btn-login { background: linear-gradient(135deg, #10b981 0%, #059669 100%); border: none; border-radius: 12px; color: white; font-weight: 600; font-size: 1.1rem; padding: 14px; margin-top: 10px; transition: all 0.3s ease; box-shadow: 0 10px 20px -10px rgba(16, 185, 129, 0.5); display: flex; align-items: center; justify-content: center; }
+        .btn-login:hover { transform: translateY(-2px); box-shadow: 0 15px 25px -10px rgba(16, 185, 129, 0.7); color: white; }
+        .btn-login:active { transform: translateY(1px); }
+        .btn-login i { transition: transform 0.3s ease; }
+        .btn-login:hover i { transform: translateX(5px); }
+        .create-account { color: #cbd5e1; text-decoration: none; font-size: 0.95rem; transition: color 0.3s ease; }
+        .create-account:hover { color: #fff; text-decoration: none; }
+        .create-account strong { color: #10b981; }
+        .animate-element { opacity: 0; transform: translateX(-15px); animation: slideRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .delay-1 { animation-delay: 0.3s; } .delay-2 { animation-delay: 0.4s; } .delay-3 { animation-delay: 0.5s; } .delay-4 { animation-delay: 0.6s; } .delay-5 { animation-delay: 0.7s; }
+        @keyframes slideRight { to { opacity: 1; transform: translateX(0); } }
+    </style>
+</head>
+<body>
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="login-card">
+        <h2 class="login-header">
+            <i class="fa-solid fa-user-plus mb-3" style="font-size: 2.5rem; display: block;"></i>
+            Register
+        </h2>
+        <div class="input-group mb-4 animate-element delay-1">
+            <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
+            <input id="username" type="text" class="form-control" placeholder="Username">
+        </div>
+        <div class="input-group mb-4 animate-element delay-2">
+            <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+            <input id="email" type="email" class="form-control" placeholder="Email">
+        </div>
+        <div class="input-group mb-4 animate-element delay-3">
+            <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+            <input id="password" type="password" class="form-control" placeholder="Password">
+        </div>
+        <button id="registerBtn" class="btn btn-login w-100 mb-4 animate-element delay-4">
+            Register <i class="fa-solid fa-check ms-2"></i>
+        </button>
+        <div class="text-center animate-element delay-5">
+            <a href="login.html" class="create-account">
+                Already have an account? <strong>Login</strong>
+            </a>
+        </div>
+    </div>
+    <script src="js/register.js"></script>
+</body>
+</html>
